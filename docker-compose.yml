@@ -1,0 +1,10 @@
+version: '3'
+services:
+  asterisk:
+    image: andrius/asterisk:latest  # ✅ 신뢰성 높은 Asterisk 이미지
+    container_name: asterisk             # 컨테이너 이름 지정
+    ports:
+      - "5060:5060/udp"                  # SIP 포트 (UDP)
+      - "8088:8088"                      # HTTP/WebSocket 포트 (WebRTC용)
+    volumes:
+      - ./etc:/etc/asterisk              # 🔧 설정 파일 로컬 ↔ 컨테이너
